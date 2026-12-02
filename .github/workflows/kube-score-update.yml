@@ -19,11 +19,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
 
       - name: Read latest kube-score release
         id: latest_release
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        uses: actions/github-script@v9.0.0
         with:
           script: |
             const release = await github.rest.repos.getLatestRelease({
@@ -110,7 +110,7 @@ jobs:
 
       - name: Create or update pull request
         if: ${{ steps.update.outputs.should_update == 'true' }}
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        uses: actions/github-script@v9.0.0
         env:
           BRANCH: ${{ steps.push_branch.outputs.branch }}
           LATEST_TAG: ${{ steps.update.outputs.latest_tag }}
