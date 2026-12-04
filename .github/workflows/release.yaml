@@ -16,6 +16,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Semantic Release
-        uses: digitalservicebund/semantic-release-action@v1.0.1
+        uses: digitalservicebund/semantic-release-action@v1.0.3
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
