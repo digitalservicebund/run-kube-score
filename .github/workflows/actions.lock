@@ -8,6 +8,7 @@ workflows:
         - 'actions/github-script@v9.0.0'
     '.github/workflows/release.yaml':
         - 'digitalservicebund/semantic-release-action@v1.0.1'
+    '.github/workflows/devguard-scan.yaml': []
 dependencies:
     'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1':
         ref: 'v7.0.1'
