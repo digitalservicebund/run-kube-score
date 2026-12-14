@@ -15,7 +15,10 @@ runs:
       shell: bash
       run: curl -sSL -o kube-score "https://github.com/zegl/kube-score/releases/download/v1.20.0/kube-score_1.20.0_linux_amd64"
     - name: Run kube-score
+      env:
+        MANIFESTS_PATH: ${{ inputs.manifests_path }}
+        ADDITIONAL_FLAGS: ${{ inputs.additional_flags }}
       shell: bash
       run: |
           chmod +x kube-score
-          kustomize build ${{ inputs.manifests_path }} --enable-helm | ./kube-score score ${{ inputs.additional_flags }} -
+          kustomize build $MANIFESTS_PATH --enable-helm | ./kube-score score $ADDITIONAL_FLAGS -
